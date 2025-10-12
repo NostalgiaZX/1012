@@ -18,8 +18,8 @@ private:
   float gyro_x=0, gyro_y=0, gyro_z=0;
   uint8_t gyrorange_raw=0;
   float gyrorange=0;
-  uint8_t accdata[8]={0};
-  uint8_t gyrodata[8]={0};
+  uint8_t accdata[6]={0};
+  uint8_t gyrodata[6]={0};
   public:
   void acc_calculate();
   void gyro_calculate();

@@ -7,10 +7,8 @@
 imu imu1;
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 {
-	if (htim->Instance==htim6.Instance){
-
+	if (htim->Instance==htim7.Instance){
   imu1.acc_calculate();
   imu1.gyro_calculate();
-
 	}
 }
