@@ -67,13 +67,21 @@ set(MX_LINK_LIBS
 )
 # Interface library for includes and symbols
 add_library(stm32cubemx INTERFACE
-        ../../Core/Inc/bmi088.h)
+        ../../Core/Inc/bmi088.h
+        ../../Core/Src/callback.cpp
+        ../../Core/Src/imu.cpp
+        ../../Core/Inc/imu.h
+)
 target_include_directories(stm32cubemx INTERFACE ${MX_Include_Dirs})
 target_compile_definitions(stm32cubemx INTERFACE ${MX_Defines_Syms})
 
 # Create STM32_Drivers static library
 add_library(STM32_Drivers OBJECT
-        ../../Core/Inc/bmi088.h)
+        ../../Core/Inc/bmi088.h
+        ../../Core/Src/callback.cpp
+        ../../Core/Src/imu.cpp
+        ../../Core/Inc/imu.h
+)
 target_sources(STM32_Drivers PRIVATE ${STM32_Drivers_Src})
 target_link_libraries(STM32_Drivers PUBLIC stm32cubemx)
 
