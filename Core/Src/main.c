@@ -25,7 +25,6 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-#include "bmi088.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -46,8 +45,9 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-
-uint8_t chipid=0;
+uint8_t rxbuffer[8];
+uint8_t rxdata[25];
+uint16_t len=0;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -94,8 +94,9 @@ int main(void)
   MX_TIM7_Init();
   MX_USART3_UART_Init();
   /* USER CODE BEGIN 2 */
-  bmi088_init();
     HAL_TIM_Base_Start_IT(&htim7);
+		
+  HAL_UARTEx_ReceiveToIdle_DMA(&huart3,rxbuffer,8);
   /* USER CODE END 2 */
 
   /* Infinite loop */
