@@ -22,7 +22,6 @@
 #include "tim.h"
 #include "usart.h"
 #include "gpio.h"
-
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 /* USER CODE END Includes */
@@ -45,9 +44,6 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-uint8_t rxbuffer[8];
-uint8_t rxdata[25];
-uint16_t len=0;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -58,7 +54,7 @@ void SystemClock_Config(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-
+uint8_t rxbuffer[8]={0};
 /* USER CODE END 0 */
 
 /**
@@ -95,8 +91,8 @@ int main(void)
   MX_USART3_UART_Init();
   /* USER CODE BEGIN 2 */
     HAL_TIM_Base_Start_IT(&htim7);
-		
-  HAL_UARTEx_ReceiveToIdle_DMA(&huart3,rxbuffer,8);
+
+  HAL_UARTEx_ReceiveToIdle_DMA(&huart3,rxbuffer,1);
   /* USER CODE END 2 */
 
   /* Infinite loop */

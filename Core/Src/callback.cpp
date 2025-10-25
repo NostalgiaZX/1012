@@ -3,12 +3,13 @@
 #include "main.h"
 #include "tim.h"
 #include "usart.h"
+#include "Remcon.h"
+extern rem rem1;
 extern uint8_t rxbuffer[8];
-extern uint8_t rxdata[25];
-extern uint16_t len;
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 {
 	if (htim->Instance==htim7.Instance){
+	  rem1.Handle();
 	}
 }
 void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t Size)
@@ -16,11 +17,13 @@ void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t Size)
    if (huart==&huart3) {
      if (Size>0) {
        for (int i=0;i<Size;i++) {
-         if (len+i<25) {
-           rxdata[len+i]=rxbuffer[i];
-         }
+           rem1.rxbuffer[i]=rxbuffer[i];
+           rem1.rxdata[rem1.len+i]=rem1.rxbuffer[i];
+           rem1.len++;
+           rem1.len=rem1.len==18?0:rem1.len;
+
        }
-       HAL_UARTEx_ReceiveToIdle_DMA(&huart3,rxbuffer,8);
+       HAL_UARTEx_ReceiveToIdle_DMA(&huart3,rxbuffer,1);
      }
    }
 }
